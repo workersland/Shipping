@@ -14,16 +14,27 @@ export default function Admin() {
   const [formData, setFormData] = useState<Partial<Shipment>>({
     id: '',
     customerName: '',
+    shipperName: '',
+    shipperPhone: '',
+    shipperEmail: '',
+    shipperAddress: '',
+    receiverName: '',
+    receiverPhone: '',
+    receiverEmail: '',
+    receiverAddress: '',
     origin: '',
     destination: '',
     status: 'Pending',
     type: 'Road',
     eta: '',
+    weight: '',
+    quantity: '',
+    dimensions: '',
   });
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'logistics123') {
+    if (password === 'Figo500@2025') {
       setIsLoggedIn(true);
     } else {
       alert('Incorrect password');
@@ -37,10 +48,10 @@ export default function Admin() {
     } else {
       const newShipment: Shipment = {
         ...(formData as Shipment),
-        currentLocation: { lat: 51.5074, lng: -0.1278 }, // Default to London
+        currentLocation: { lat: 40.7128, lng: -74.0060 }, // Default to NY
         route: [
-          { lat: 51.5074, lng: -0.1278 },
-          { lat: 40.7128, lng: -74.0060 }
+          { lat: 40.7128, lng: -74.0060 },
+          { lat: 51.5074, lng: -0.1278 }
         ],
         lastUpdated: new Date().toISOString(),
       };
@@ -48,7 +59,26 @@ export default function Admin() {
     }
     setIsModalOpen(false);
     setEditingShipment(null);
-    setFormData({ id: '', customerName: '', origin: '', destination: '', status: 'Pending', type: 'Road', eta: '' });
+    setFormData({ 
+      id: '', 
+      customerName: '', 
+      shipperName: '',
+      shipperPhone: '',
+      shipperEmail: '',
+      shipperAddress: '',
+      receiverName: '',
+      receiverPhone: '',
+      receiverEmail: '',
+      receiverAddress: '',
+      origin: '', 
+      destination: '', 
+      status: 'Pending', 
+      type: 'Road', 
+      eta: '',
+      weight: '',
+      quantity: '',
+      dimensions: '',
+    });
   };
 
   const openEdit = (shipment: Shipment) => {
@@ -103,7 +133,7 @@ export default function Admin() {
             </a>
           </div>
           <p className="mt-4 text-center text-[10px] text-slate-600 uppercase tracking-widest">
-            Hint: logistics123
+            Hint: Figo500@2025
           </p>
         </div>
       </div>
@@ -193,103 +223,215 @@ export default function Admin() {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-            <div className="px-8 py-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <h2 className="text-xl font-bold">{editingShipment ? 'Edit Shipment' : 'New Shipment'}</h2>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-slate-900 rounded-3xl w-full max-w-3xl border border-slate-800 shadow-2xl my-8">
+            <div className="px-8 py-6 border-b border-slate-800 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-white">{editingShipment ? 'Edit Shipment' : 'New Shipment'}</h2>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-white transition-colors">
                 <X className="h-6 w-6" />
               </button>
             </div>
-            <form onSubmit={handleSubmit} className="p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Shipment ID</label>
+            <form onSubmit={handleSubmit} className="p-8 space-y-8 max-h-[80vh] overflow-y-auto custom-scrollbar">
+              
+              {/* Basic Info */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="md:col-span-2">
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Shipment ID</label>
                   <input
                     required
                     type="text"
                     value={formData.id}
                     onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                    className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
+                    className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
                     placeholder="PF-XXXX"
                     disabled={!!editingShipment}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Customer Name</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Origin</label>
                   <input
                     required
                     type="text"
-                    value={formData.customerName}
-                    onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
-                    className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
+                    value={formData.origin}
+                    onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
+                    className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    placeholder="City, Country"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Status</label>
-                  <select
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value as ShipmentStatus })}
-                    className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                  >
-                    <option value="Pending">Pending</option>
-                    <option value="In Transit">In Transit</option>
-                    <option value="Out for Delivery">Out for Delivery</option>
-                    <option value="Delivered">Delivered</option>
-                    <option value="Delayed">Delayed</option>
-                  </select>
-                </div>
-              </div>
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Origin</label>
-                    <input
-                      required
-                      type="text"
-                      value={formData.origin}
-                      onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
-                      className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Destination</label>
-                    <input
-                      required
-                      type="text"
-                      value={formData.destination}
-                      onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                      className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Transport Type</label>
-                  <select
-                    value={formData.type}
-                    onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                    className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
-                  >
-                    <option value="Road">Road</option>
-                    <option value="Air">Air</option>
-                    <option value="Sea">Sea</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">ETA Date</label>
+                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Destination</label>
                   <input
                     required
-                    type="date"
-                    value={formData.eta}
-                    onChange={(e) => setFormData({ ...formData, eta: e.target.value })}
-                    className="w-full px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none"
+                    type="text"
+                    value={formData.destination}
+                    onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
+                    className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    placeholder="City, Country"
                   />
                 </div>
               </div>
-              <div className="md:col-span-2 pt-4">
+
+              {/* Shipper Details */}
+              <div className="space-y-4 pt-4 border-t border-slate-800">
+                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-widest">Shipper Details</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Shipper Name</label>
+                    <input
+                      type="text"
+                      value={formData.shipperName}
+                      onChange={(e) => setFormData({ ...formData, shipperName: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Shipper Phone</label>
+                    <input
+                      type="text"
+                      value={formData.shipperPhone}
+                      onChange={(e) => setFormData({ ...formData, shipperPhone: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Shipper Email</label>
+                    <input
+                      type="email"
+                      value={formData.shipperEmail}
+                      onChange={(e) => setFormData({ ...formData, shipperEmail: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Shipper Address</label>
+                    <input
+                      type="text"
+                      value={formData.shipperAddress}
+                      onChange={(e) => setFormData({ ...formData, shipperAddress: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Receiver Details */}
+              <div className="space-y-4 pt-4 border-t border-slate-800">
+                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-widest">Receiver Details</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Receiver Name</label>
+                    <input
+                      type="text"
+                      value={formData.receiverName}
+                      onChange={(e) => setFormData({ ...formData, receiverName: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Receiver Phone</label>
+                    <input
+                      type="text"
+                      value={formData.receiverPhone}
+                      onChange={(e) => setFormData({ ...formData, receiverPhone: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Receiver Email</label>
+                    <input
+                      type="email"
+                      value={formData.receiverEmail}
+                      onChange={(e) => setFormData({ ...formData, receiverEmail: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Receiver Address</label>
+                    <input
+                      type="text"
+                      value={formData.receiverAddress}
+                      onChange={(e) => setFormData({ ...formData, receiverAddress: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Shipment Specs */}
+              <div className="space-y-4 pt-4 border-t border-slate-800">
+                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-widest">Shipment Specifications</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Transport Type</label>
+                    <select
+                      value={formData.type}
+                      onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all appearance-none"
+                    >
+                      <option value="Road">Road</option>
+                      <option value="Air">Air</option>
+                      <option value="Sea">Sea</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Status</label>
+                    <select
+                      value={formData.status}
+                      onChange={(e) => setFormData({ ...formData, status: e.target.value as ShipmentStatus })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all appearance-none"
+                    >
+                      <option value="Pending">Pending</option>
+                      <option value="In Transit">In Transit</option>
+                      <option value="Out for Delivery">Out for Delivery</option>
+                      <option value="Delivered">Delivered</option>
+                      <option value="Delayed">Delayed</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">ETA Date</label>
+                    <input
+                      required
+                      type="date"
+                      value={formData.eta}
+                      onChange={(e) => setFormData({ ...formData, eta: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Weight (kg)</label>
+                    <input
+                      type="text"
+                      value={formData.weight}
+                      onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Quantity</label>
+                    <input
+                      type="text"
+                      value={formData.quantity}
+                      onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Dimensions</label>
+                    <input
+                      type="text"
+                      value={formData.dimensions}
+                      onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      placeholder="L x W x H"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6">
                 <button
                   type="submit"
-                  className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
                 >
                   <Save className="h-5 w-5" />
                   {editingShipment ? 'Update Shipment' : 'Create Shipment'}

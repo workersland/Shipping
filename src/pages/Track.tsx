@@ -105,18 +105,46 @@ export default function Track() {
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   />
                   <ChangeView center={[activeShipment.currentLocation.lat, activeShipment.currentLocation.lng]} />
-                  <Marker position={[activeShipment.currentLocation.lat, activeShipment.currentLocation.lng]}>
-                    <Popup>
-                      <div className="font-bold">{activeShipment.id}</div>
-                      <div className="text-xs">{activeShipment.status}</div>
-                    </Popup>
-                  </Marker>
+                  
+                  {/* Route Polyline */}
                   <Polyline 
                     positions={activeShipment.route.map(c => [c.lat, c.lng] as [number, number])} 
                     color="#2563eb" 
                     weight={3} 
                     dashArray="10, 10"
                   />
+
+                  {/* Origin Marker */}
+                  <Marker position={[activeShipment.route[0].lat, activeShipment.route[0].lng]}>
+                    <Popup>
+                      <div className="font-bold">Origin</div>
+                      <div className="text-xs">{activeShipment.origin}</div>
+                    </Popup>
+                  </Marker>
+
+                  {/* Destination Marker */}
+                  <Marker position={[activeShipment.route[activeShipment.route.length - 1].lat, activeShipment.route[activeShipment.route.length - 1].lng]}>
+                    <Popup>
+                      <div className="font-bold">Destination</div>
+                      <div className="text-xs">{activeShipment.destination}</div>
+                    </Popup>
+                  </Marker>
+
+                  {/* Current Location Marker */}
+                  <Marker 
+                    position={[activeShipment.currentLocation.lat, activeShipment.currentLocation.lng]}
+                    icon={L.icon({
+                      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+                      iconSize: [35, 50],
+                      iconAnchor: [17, 50],
+                      className: 'hue-rotate-[240deg]' // Makes the current location marker blue/purple
+                    })}
+                  >
+                    <Popup>
+                      <div className="font-bold">Current Location</div>
+                      <div className="text-xs">{activeShipment.status}</div>
+                    </Popup>
+                  </Marker>
                 </MapContainer>
                 
                 {/* Live Indicator */}

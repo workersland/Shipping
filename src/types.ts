@@ -8,6 +8,14 @@ export interface Coordinate {
 export interface Shipment {
   id: string;
   customerName: string;
+  shipperName?: string;
+  shipperPhone?: string;
+  shipperEmail?: string;
+  shipperAddress?: string;
+  receiverName?: string;
+  receiverPhone?: string;
+  receiverEmail?: string;
+  receiverAddress?: string;
   origin: string;
   destination: string;
   status: ShipmentStatus;
@@ -16,6 +24,9 @@ export interface Shipment {
   eta: string;
   lastUpdated: string;
   type: 'Air' | 'Sea' | 'Road';
+  weight?: string;
+  quantity?: string;
+  dimensions?: string;
 }
 
 export interface QuoteRequest {
