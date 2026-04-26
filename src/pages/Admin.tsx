@@ -109,9 +109,8 @@ export default function Admin() {
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Username</label>
               <input
                 type="text"
-                defaultValue="admin"
-                readOnly
-                className="w-full px-5 py-4 rounded-xl bg-slate-900 border border-slate-700 text-slate-400 outline-none cursor-not-allowed"
+                placeholder="Enter username"
+                className="w-full px-5 py-4 rounded-xl bg-slate-900 border border-slate-700 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
               />
             </div>
             <div>
@@ -138,9 +137,7 @@ export default function Admin() {
               ← Back to Main Website
             </a>
           </div>
-          <p className="mt-4 text-center text-[10px] text-slate-600 uppercase tracking-widest">
-            Hint: Figo500@2025
-          </p>
+
         </div>
       </div>
     );
