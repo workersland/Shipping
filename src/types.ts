@@ -27,6 +27,9 @@ export interface Shipment {
   weight?: string;
   quantity?: string;
   dimensions?: string;
+  commodity?: string;
+  description?: string;
+  volume?: string;
 }
 
 export interface QuoteRequest {

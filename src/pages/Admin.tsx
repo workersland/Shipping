@@ -30,6 +30,9 @@ export default function Admin() {
     weight: '',
     quantity: '',
     dimensions: '',
+    commodity: '',
+    description: '',
+    volume: '',
   });
 
   const handleLogin = (e: React.FormEvent) => {
@@ -78,6 +81,9 @@ export default function Admin() {
       weight: '',
       quantity: '',
       dimensions: '',
+      commodity: '',
+      description: '',
+      volume: '',
     });
   };
 
@@ -357,9 +363,73 @@ export default function Admin() {
                 </div>
               </div>
 
+              {/* Product Details */}
+              <div className="space-y-4 pt-4 border-t border-slate-800">
+                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-widest">Product Details</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="md:col-span-2">
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Commodity</label>
+                    <input
+                      type="text"
+                      value={formData.commodity}
+                      onChange={(e) => setFormData({ ...formData, commodity: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      placeholder="Type of goods"
+                    />
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Description</label>
+                    <textarea
+                      value={formData.description}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all min-h-[100px]"
+                      placeholder="Detailed description of the shipment"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Quantity</label>
+                    <input
+                      type="text"
+                      value={formData.quantity}
+                      onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Weight (kg)</label>
+                    <input
+                      type="text"
+                      value={formData.weight}
+                      onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Volume (m³)</label>
+                    <input
+                      type="text"
+                      value={formData.volume}
+                      onChange={(e) => setFormData({ ...formData, volume: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      placeholder="Total volume"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Dimensions</label>
+                    <input
+                      type="text"
+                      value={formData.dimensions}
+                      onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
+                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      placeholder="L x W x H"
+                    />
+                  </div>
+                </div>
+              </div>
+
               {/* Shipment Specs */}
               <div className="space-y-4 pt-4 border-t border-slate-800">
-                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-widest">Shipment Specifications</h3>
+                <h3 className="text-sm font-bold text-blue-500 uppercase tracking-widest">Shipment Status & Logistics</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div>
                     <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Transport Type</label>
@@ -395,34 +465,6 @@ export default function Admin() {
                       value={formData.eta}
                       onChange={(e) => setFormData({ ...formData, eta: e.target.value })}
                       className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Weight (kg)</label>
-                    <input
-                      type="text"
-                      value={formData.weight}
-                      onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
-                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Quantity</label>
-                    <input
-                      type="text"
-                      value={formData.quantity}
-                      onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Dimensions</label>
-                    <input
-                      type="text"
-                      value={formData.dimensions}
-                      onChange={(e) => setFormData({ ...formData, dimensions: e.target.value })}
-                      className="w-full px-5 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                      placeholder="L x W x H"
                     />
                   </div>
                 </div>

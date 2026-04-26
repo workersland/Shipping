@@ -225,9 +225,54 @@ export default function Track() {
                   <div>
                     <div className="text-xs text-slate-500 uppercase tracking-wider mb-1">Service Type</div>
                     <div className="font-bold flex items-center gap-2">
-                      <TransportIcon className="h-4 w-4 text-blue-500" />
-                      {activeShipment.type} Freight
+                       <TransportIcon className="h-4 w-4 text-blue-500" />
+                       {activeShipment.type} Freight
                     </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Product Details Cardano */}
+              <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h4 className="text-sm font-bold text-blue-600 uppercase tracking-widest mb-6">Product Details</h4>
+                <div className="space-y-4">
+                  {activeShipment.commodity && (
+                    <div>
+                      <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">Commodity</div>
+                      <div className="font-bold text-sm">{activeShipment.commodity}</div>
+                    </div>
+                  )}
+                  {activeShipment.description && (
+                    <div>
+                      <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">Description</div>
+                      <div className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed italic">"{activeShipment.description}"</div>
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 gap-4 pt-2">
+                    {activeShipment.quantity && (
+                      <div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">Quantity</div>
+                        <div className="font-bold text-sm">{activeShipment.quantity}</div>
+                      </div>
+                    )}
+                    {activeShipment.weight && (
+                      <div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">Weight</div>
+                        <div className="font-bold text-sm">{activeShipment.weight} kg</div>
+                      </div>
+                    )}
+                    {activeShipment.volume && (
+                      <div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">Volume</div>
+                        <div className="font-bold text-sm">{activeShipment.volume} m³</div>
+                      </div>
+                    )}
+                    {activeShipment.dimensions && (
+                      <div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-0.5">Dimensions</div>
+                        <div className="font-bold text-sm">{activeShipment.dimensions}</div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
